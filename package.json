@@ -3,6 +3,7 @@
   "version": "0.2.0",
   "scripts": {
     "build": "rm -rf ./dist && bun tsc -p ./tsconfig.lib.json",
+    "prepare": "bun run build",
     "format": "biome format --write src build.ts package.json tsconfig.json tsconfig.lib.json biome.json",
     "release": "bash ops/release.sh"
   },
