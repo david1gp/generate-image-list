@@ -26,10 +26,10 @@ bun add @adaptive-ds/generate-image-list
 import { generateImageList } from "@adaptive-ds/generate-image-list"
 
 await generateImageList(
-  "./images",           // directory to scan
-  existingImages,       // existing image map (to preserve alt text)
-  "./generated.ts",    // output file path
-  "@/types"            // path to import ImageType from
+  "./images", // directory to scan
+  existingImages, // existing image map (to preserve alt text)
+  "./generated.ts", // output file path
+  "@/types", // path to import ImageType from
 )
 ```
 
@@ -60,12 +60,12 @@ export const imageList = {
 
 ### `generateImageList(imageDirectory, existingImages, outputPath, imageTypeImportPath)`
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `imageDirectory` | `string` | Path to scan for images |
-| `existingImages` | `Record<string, ImageType>` | Existing map to preserve alt text |
-| `outputPath` | `string` | Where to write the generated file |
-| `imageTypeImportPath` | `string` | Import path for the `ImageType` type |
+| Parameter             | Type                        | Description                          |
+| --------------------- | --------------------------- | ------------------------------------ |
+| `imageDirectory`      | `string`                    | Path to scan for images              |
+| `existingImages`      | `Record<string, ImageType>` | Existing map to preserve alt text    |
+| `outputPath`          | `string`                    | Where to write the generated file    |
+| `imageTypeImportPath` | `string`                    | Import path for the `ImageType` type |
 
 ### `ImageType`
 
@@ -87,12 +87,7 @@ If you already have an image list, pass it as the second argument to preserve al
 import { generateImageList } from "@adaptive-ds/generate-image-list"
 import { imageList as existingImages } from "./generated"
 
-await generateImageList(
-  "./images",
-  existingImages,
-  "./generated.ts",
-  "@/types"
-)
+await generateImageList("./images", existingImages, "./generated.ts", "@/types")
 ```
 
 ## License
