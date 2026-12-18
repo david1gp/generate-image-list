@@ -4,14 +4,14 @@
   "scripts": {
     "build": "rm -rf ./dist && bun tsc -p ./tsconfig.lib.json",
     "prepare": "bun run build",
-    "format": "biome format --write src build.ts package.json tsconfig.json tsconfig.lib.json biome.json",
+    "format": "biome format --write .",
     "release": "bash ops/release.sh"
   },
   "dependencies": {
     "image-size": "^2.0.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.4",
+    "@biomejs/biome": "^2.6.11",
     "@types/bun": "latest",
     "@types/node": "^25.5.0",
     "typescript": "^7.1.2"
