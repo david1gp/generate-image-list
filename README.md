@@ -20,6 +20,9 @@ This tool automatically scans a directory of images and generates a typed TypeSc
 bun add @adaptive-ds/generate-image-list
 ```
 
+The generated file is formatted with `bun fmt` (Bun 1.5 or newer), using the `[fmt]` settings of your
+`bunfig.toml`. Biome is no longer called, so projects without these settings get Bun's default style.
+
 ## Usage
 
 ```typescript

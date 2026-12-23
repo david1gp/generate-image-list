@@ -129,7 +129,7 @@ function sortImageMap(m: Record<string, ImageType>): Record<string, ImageType> {
 }
 
 async function formatGeneratedImagesCodeFile(outputPath: string) {
-  const cmd = `bun run biome check --write ${outputPath}`.split(" ")
+  const cmd = ["bun", "fmt", "--no-script", outputPath]
   const process = Bun.spawn(cmd, {
     stdout: "pipe",
     stderr: "pipe",
