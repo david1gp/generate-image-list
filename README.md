@@ -30,8 +30,8 @@ import { generateImageList } from "@adaptive-ds/generate-image-list"
 
 await generateImageList(
   "./images", // directory to scan
-  existingImages, // existing image map (to preserve alt text)
   "./generated.ts", // output file path
+  existingImages, // existing image map (to preserve alt text)
   "@/types", // path to import ImageType from
 )
 ```
@@ -39,7 +39,7 @@ await generateImageList(
 This generates a file like:
 
 ```typescript
-import type { ImageType from "@/types" }
+import type { ImageType } from "@/types"
 // Auto-generated, manual changes will be lost
 export const imageList = {
   hero_banner: {
@@ -61,13 +61,13 @@ export const imageList = {
 
 ## API
 
-### `generateImageList(imageDirectory, existingImages, outputPath, imageTypeImportPath)`
+### `generateImageList(imageDirectory, outputPath, existingImages, imageTypeImportPath)`
 
 | Parameter             | Type                        | Description                          |
 | --------------------- | --------------------------- | ------------------------------------ |
 | `imageDirectory`      | `string`                    | Path to scan for images              |
-| `existingImages`      | `Record<string, ImageType>` | Existing map to preserve alt text    |
 | `outputPath`          | `string`                    | Where to write the generated file    |
+| `existingImages`      | `Record<string, ImageType>` | Existing map to preserve alt text    |
 | `imageTypeImportPath` | `string`                    | Import path for the `ImageType` type |
 
 ### `ImageType`
@@ -84,13 +84,13 @@ interface ImageType {
 
 ## Use with your existing images
 
-If you already have an image list, pass it as the second argument to preserve alt text:
+If you already have an image list, pass it as the third argument to preserve alt text:
 
 ```typescript
 import { generateImageList } from "@adaptive-ds/generate-image-list"
 import { imageList as existingImages } from "./generated"
 
-await generateImageList("./images", existingImages, "./generated.ts", "@/types")
+await generateImageList("./images", "./generated.ts", existingImages, "@/types")
 ```
 
 ## License
